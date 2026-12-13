@@ -20,4 +20,9 @@ web ini adalah tentang portofolio seseorang yang bernama Hanif Muhammad Nabil Al
 
 ## AI Log
 
+| Tanggal    | Tool   | Untuk apa              | Yang saya ambil            |
+| ---------- | ------ | ---------------------- | -------------------------- |
+| 2026-12-12 | Gemini | Ide paragraph about me | Paragraph, sedikit di ubah |
+| 2026-12-12 | Gemini | Ide paragraph about me | Paragraph, sedikit di ubah |
+
 ## Bonus yang diklaim
