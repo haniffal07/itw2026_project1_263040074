@@ -1,0 +1,38 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(to bottom, #2e3442, #343942);
+  font-family: "Inter", sans-serif;
+  color: #eceff4;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.navbar {
+  background-color: #181e2c;
+  border-bottom: 2px solid #3c3f47;
+  overflow: auto;
+  z-index: 999;
+}
+
+.navbar .nav-logo {
+  float: left;
+  font-weight: bold;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.navbar .nav-menu {
+  color: yellow;
+  float: right;
+  font-weight: bold;
+  font-size: 20px;
+}
