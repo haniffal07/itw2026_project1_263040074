@@ -17,23 +17,34 @@
       <nav class="navbar">
         <a href="#home" class="nav-logo"> HANIF <span>AL.</span></a>
 
-        <ul class="nav-menu">
-          <li><a href="#home" class="menu">Home</a></li>
-          <li><a href="#about" class="menu">About</a></li>
-          <li><a href="#skills" class="menu">Skills</a></li>
-          <li><a href="#projects" class="menu">Projects</a></li>
-          <li><a href="#contact" class="menu">Contact</a></li>
-        </ul>
+        <!-- Tambah 2 elemen ini untuk hamburger -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+        <label for="menu-toggle" class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
 
-        <div class="switch-dark-mode">
-          <input type="radio" name="theme" id="light-mode" checked />
-          <label for="light-mode" title="light mode"> ☀️ </label>
+        <!-- Tambah pembungkus ini -->
+        <div class="nav-right">
+          <ul class="nav-menu">
+            <li><a href="#home" class="menu">Home</a></li>
+            <li><a href="#about" class="menu">About</a></li>
+            <li><a href="#skills" class="menu">Skills</a></li>
+            <li><a href="#projects" class="menu">Projects</a></li>
+            <li><a href="#contact" class="menu">Contact</a></li>
+          </ul>
 
-          <input type="radio" name="theme" id="device-setting" />
-          <label for="device-setting" title="device setting">💻</label>
+          <div class="switch-dark-mode">
+            <input type="radio" name="theme" id="light-mode" checked />
+            <label for="light-mode" title="light mode">☀️</label>
 
-          <input type="radio" name="theme" id="dark-mode" />
-          <label for="dark-mode" title="dark mode">🌙</label>
+            <input type="radio" name="theme" id="device-setting" />
+            <label for="device-setting" title="device setting">💻</label>
+
+            <input type="radio" name="theme" id="dark-mode" />
+            <label for="dark-mode" title="dark mode">🌙</label>
+          </div>
         </div>
       </nav>
     </header>

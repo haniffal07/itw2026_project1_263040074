@@ -84,7 +84,6 @@ html {
 }
 
 body {
-  padding-top: 60px;
   margin: 0;
   color: var(--text-body);
   background: var(--bg-body);
@@ -120,7 +119,7 @@ h3 {
 }
 
 .navbar .nav-logo {
-  font-size: 19px;
+  font-size: clamp(16px, 2vw, 20px);
   font-weight: 700;
   color: var(--text-nav);
 }
@@ -196,6 +195,7 @@ main {
   width: 87%;
   max-width: 1280px;
   margin: auto;
+  padding-top: 75px;
 }
 
 main .hero {
@@ -238,13 +238,13 @@ main .hero {
 }
 
 main .isi .hero-sapa {
-  font-size: 14px;
+  font-size: clamp(12px, 1.5vw, 14px);
   letter-spacing: 2px;
 }
 
 main .hero-nama {
   max-width: 650px;
-  font-size: 50px;
+  font-size: clamp(32px, 5vw, 50px);
   font-weight: 700;
   line-height: 1.15;
 }
@@ -256,7 +256,7 @@ main .hero-nama {
 }
 
 main .hero-tag-line {
-  font-size: 12px;
+  font-size: clamp(10px, 1.4vw, 12px);
   letter-spacing: 2px;
   text-transform: uppercase;
   margin: 20px 0;
@@ -264,7 +264,7 @@ main .hero-tag-line {
 
 main .intro {
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: clamp(13px, 1.5vw, 14px);
   max-width: 500px;
   line-height: 1.6;
   margin: 20px 0;
@@ -285,7 +285,7 @@ main .btn-project-contact {
   padding: 10px 24px;
   border-radius: 999px;
   text-decoration: none;
-  font-size: 14px;
+  font-size: clamp(13px, 1.5vw, 14px);
   font-weight: 600;
   color: var(--text-heading);
   background: var(--glass-bg);
@@ -355,12 +355,30 @@ main .photo-box .img-cap {
   align-items: center;
   width: 100%;
   color: var(--text-body);
-  font-size: 11px;
+  font-size: clamp(9px, 1.2vw, 11px);
   letter-spacing: 2px;
 }
 
 /* Tablet (<= 768px): Foto otomatis pindah ke antara tag line dan intro */
 @media (max-width: 768px) {
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+  }
+
+  .navbar {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  main {
+    padding-top: 70px;
+  }
+
   main .hero {
     padding: 36px 28px;
   }
@@ -376,15 +394,9 @@ main .photo-box .img-cap {
     text-align: center;
   }
 
-  main .hero-nama {
-    font-size: 40px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
+  main .hero-nama,
   main .intro {
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
 
   main .btn-project-contact {
@@ -405,29 +417,21 @@ main .photo-box .img-cap {
     border-radius: 24px;
   }
 
-  main .hero-nama {
-    font-size: 32px;
-  }
-
   main .hero-tag-line {
-    font-size: 11px;
     letter-spacing: 1.5px;
     margin: 14px 0;
   }
 
   main .intro {
-    font-size: 13px;
     margin: 14px 0;
   }
 
   .btn-project-contact .btn-glass {
     padding: 10px 20px;
-    font-size: 13px;
   }
 
   main .photo-box {
     max-width: 200px;
-    margin: 0 auto;
     padding: 14px;
     border-radius: 20px;
   }
@@ -437,7 +441,6 @@ main .photo-box .img-cap {
   }
 
   main .photo-box .img-cap {
-    font-size: 9px;
     letter-spacing: 1px;
   }
 }
@@ -491,11 +494,12 @@ main .photo-box .img-cap {
   transition:
     border-color 0.2s ease,
     transform 0.2s ease;
+  box-shadow: var(--glass-shadow);
 }
 
 .sosmed a:hover {
   border-color: var(--text-muted);
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .sosmed .apk {
@@ -517,6 +521,7 @@ main .photo-box .img-cap {
   border-radius: 20px;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
+  box-shadow: var(--glass-shadow);
 }
 
 .form-group {
@@ -561,8 +566,12 @@ main .photo-box .img-cap {
   padding: 12px 24px;
   border: none;
   border-radius: 999px;
-  background-color: var(--btn-primary, #1e293b);
-  color: var(--btn-primary-text, #f8fafc);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--text-heading);
   font-family: "Inter", sans-serif;
   font-size: 14px;
   font-weight: 600;
@@ -573,8 +582,11 @@ main .photo-box .img-cap {
 }
 
 .btn-submit:hover {
-  opacity: 0.9;
-  transform: scale(1.03);
+  background: var(--glass-bg-hover);
+  transform: scale(1.02);
+  box-shadow:
+    0 8px 24px rgba(30, 37, 48, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
 }
 
 .btn-submit:active {
@@ -600,4 +612,85 @@ main .photo-box .img-cap {
   background-color: var(--bg-nav);
   color: var(--text-nav-link);
   transition: background-color 0.3s ease;
+}
+
+.menu-toggle,
+.hamburger {
+  display: none;
+}
+
+.nav-right {
+  display: contents; /* Ini kuncinya! Membuat menu & dark mode tetap di posisi asli desktop */
+}
+
+/* ============================================
+   HP & TABLET (<= 768px): Baru ubah jadi hamburger
+   ============================================ */
+@media (max-width: 768px) {
+  .navbar {
+    position: relative;
+  }
+
+  .nav-logo {
+    white-space: nowrap;
+    font-size: 16px;
+  }
+
+  /* Munculkan 3 garis hamburger */
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    width: 24px;
+    height: 2.5px;
+    background-color: var(--text-heading, #1e293b);
+    border-radius: 4px;
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  /* Sembunyikan menu + dark mode di dalam dropdown */
+  .nav-right {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: var(--bg-card, #ffffff);
+    border-bottom: 1px solid var(--border-card, #e2e8f0);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.12);
+    z-index: 99;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Munculkan dropdown saat hamburger diklik */
+  .menu-toggle:checked ~ .nav-right {
+    display: flex;
+  }
+
+  /* Ubah 3 garis jadi tanda silang (X) */
+  .menu-toggle:checked + .hamburger span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+  .menu-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle:checked + .hamburger span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
 }
