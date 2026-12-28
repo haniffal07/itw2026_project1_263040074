@@ -659,10 +659,9 @@ main .photo-box .img-cap {
   padding: 28px;
   border-radius: 24px;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-card, #c3c8d1); 
+  border: 1px solid var(--border-card, #c3c8d1);
   box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
 }
-
 
 .tujuan {
   background: var(--bg-muted);
@@ -816,7 +815,7 @@ main .photo-box .img-cap {
 
 .nav-right {
   display: contents;
-
+}
 /* 
    HP & TABLET (<= 768px): hamburger
     */
