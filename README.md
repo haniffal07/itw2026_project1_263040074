@@ -32,3 +32,4 @@ web ini adalah tentang portofolio seseorang yang bernama Hanif Muhammad Nabil Al
 ## Bonus yang diklaim
 
 - Dark mode
+- Lighthouse: ![alt text](<Screenshot 2026-12-29 114222.png>)
