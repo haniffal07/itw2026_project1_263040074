@@ -37,13 +37,65 @@
 
           <div class="switch-dark-mode">
             <input type="radio" name="theme" id="light-mode" checked />
-            <label for="light-mode" title="light mode">☀️</label>
+            <label for="light-mode" title="light mode"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path></svg
+            ></label>
 
             <input type="radio" name="theme" id="device-setting" />
-            <label for="device-setting" title="device setting">💻</label>
+            <label for="device-setting" title="device setting"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"
+                ></path></svg
+            ></label>
 
             <input type="radio" name="theme" id="dark-mode" />
-            <label for="dark-mode" title="dark mode">🌙</label>
+            <label for="dark-mode" title="dark mode"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg
+            ></label>
           </div>
         </div>
       </nav>
@@ -323,6 +375,7 @@
                 name="name"
                 placeholder="Your name"
                 required
+                autocomplete="off"
               />
             </div>
 
@@ -334,6 +387,7 @@
                 name="email"
                 placeholder="you@example.com"
                 required
+                autocomplete="off"
               />
             </div>
 
