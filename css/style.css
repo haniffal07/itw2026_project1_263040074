@@ -1,3 +1,6 @@
+/* =========================================
+   1. COLOR VARIABLES (THEME)
+   ========================================= */
 :root {
   --bg-body: linear-gradient(180deg, #e8ecf2 0%, #e0e5ec 55%, #d8dfe8 100%);
   --text-body: #475264;
@@ -84,6 +87,9 @@
   --bg-badge: #333d4f;
 }
 
+/* =========================================
+   2. RESET & BASE
+   ========================================= */
 * {
   margin: 0;
   padding: 0;
@@ -114,12 +120,20 @@ h3 {
   color: var(--text-heading);
 }
 
-.navbar {
+/* =========================================
+   3. HEADER, NAVBAR & HAMBURGER MENU
+   ========================================= */
+header {
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.navbar {
+  position: relative;
   width: 100%;
-  z-index: 999;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -127,7 +141,7 @@ h3 {
   color: var(--text-nav);
   min-height: 50px;
   padding: 0 20px;
-  transform: background-color 0.3s ease;
+  transition: background-color 0.3s ease;
   border-radius: 4px;
 }
 
@@ -135,6 +149,7 @@ h3 {
   font-size: clamp(16px, 2vw, 20px);
   font-weight: 700;
   color: var(--text-nav);
+  white-space: nowrap;
 }
 
 .nav-logo span {
@@ -147,6 +162,20 @@ h3 {
   transition: color 0.2s ease;
 }
 
+.navbar a:hover {
+  color: var(--text-nav);
+}
+
+/* Hamburger Menu (default sembunyi di desktop) */
+.menu-toggle,
+.hamburger {
+  display: none;
+}
+
+.nav-right {
+  display: contents;
+}
+
 .navbar .nav-menu {
   display: flex;
   align-items: center;
@@ -155,11 +184,6 @@ h3 {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-nav-link);
-  text-decoration: none;
-}
-
-.navbar a:hover {
-  color: var(--text-nav);
 }
 
 .switch-dark-mode {
@@ -204,6 +228,72 @@ h3 {
   opacity: 1;
 }
 
+/* Responsif Navbar & Hamburger (<= 768px) */
+@media (max-width: 768px) {
+  .nav-logo {
+    font-size: 16px;
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    width: 24px;
+    height: 2.5px;
+    background-color: var(--text-heading, #1e293b);
+    border-radius: 4px;
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .nav-right {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: var(--bg-card, #ffffff);
+    border-bottom: 1px solid var(--border-card, #e2e8f0);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.12);
+    z-index: 99;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .menu-toggle:checked ~ .nav-right {
+    display: flex;
+  }
+
+  .menu-toggle:checked + .hamburger span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+
+  .menu-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle:checked + .hamburger span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+}
+
+/* =========================================
+   4. MAIN WRAPPER
+   ========================================= */
 main {
   width: 87%;
   max-width: 1280px;
@@ -211,6 +301,9 @@ main {
   padding-top: 75px;
 }
 
+/* =========================================
+   5. HERO SECTION (#home)
+   ========================================= */
 main .hero {
   width: 100%;
   margin: 0 auto;
@@ -218,7 +311,6 @@ main .hero {
   border-radius: 32px;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
-  box-sizing: border-box;
   transition:
     background 0.3s ease,
     border-color 0.3s ease;
@@ -226,7 +318,6 @@ main .hero {
   overflow: hidden;
 }
 
-/* mengatur posisi kiri-kanan di Desktop */
 .wrap-hero {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -241,14 +332,14 @@ main .hero {
 .isi-atas {
   grid-area: atas;
 }
+.photo-box {
+  grid-area: foto;
+}
 .isi-bawah {
   grid-area: bawah;
 }
 .btn-project-contact {
   grid-area: tombol;
-}
-.photo-box {
-  grid-area: foto;
 }
 
 main .isi .hero-sapa {
@@ -286,6 +377,64 @@ main .hero-tag-line {
   letter-spacing: 2px;
   text-transform: uppercase;
   margin: 20px 0;
+}
+
+main .photo-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-photo-box);
+  padding: 24px;
+  border: 1px solid var(--border-card);
+  border-radius: 32px;
+  width: 100%;
+  max-width: 268px;
+  flex-shrink: 0;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
+  animation: masuk-dari-kanan 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes masuk-dari-kanan {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+main .photo-box .pb {
+  margin: 0;
+}
+
+main .photo-box .pic-hero {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+main .photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+main .photo-box .img-cap {
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: var(--text-body);
+  font-size: clamp(9px, 1.2vw, 11px);
+  letter-spacing: 2px;
 }
 
 main .intro {
@@ -337,81 +486,7 @@ main .btn-project-contact {
   transform: scale(1);
 }
 
-main .photo-box {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background: var(--bg-photo-box);
-  padding: 24px;
-  border: 1px solid var(--border-card);
-  border-radius: 32px;
-  width: 100%;
-  max-width: 268px;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease;
-  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
-  animation: masuk-dari-kanan 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes masuk-dari-kanan {
-  from {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-main .photo-box .pb {
-  margin: 0;
-}
-
-main .photo-box .pic-hero {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-radius: 20px;
-}
-
-main .photo-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-main .photo-box .img-cap {
-  padding-top: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  color: var(--text-body);
-  font-size: clamp(9px, 1.2vw, 11px);
-  letter-spacing: 2px;
-}
-
-/* Tablet (<= 768px) */
 @media (max-width: 768px) {
-  header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 9999;
-  }
-
-  .navbar {
-    position: relative;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
   main {
     padding-top: 70px;
   }
@@ -447,7 +522,6 @@ main .photo-box .img-cap {
   }
 }
 
-/* HP (<= 480px, termasuk 360px) */
 @media (max-width: 480px) {
   main .hero {
     padding: 24px 18px;
@@ -482,10 +556,216 @@ main .photo-box .img-cap {
   }
 }
 
+/* =========================================
+   6. GAYA UMUM SECTION (About, Skills, Projects)
+   ========================================= */
+.about,
+.skills,
+.projects {
+  margin-top: 64px;
+  scroll-margin-top: 90px;
+}
+
+.about h2,
+.skills h2,
+.projects h2 {
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  color: var(--text-heading, #1e293b);
+  margin: 0 0 20px;
+}
+
+.about h3,
+.skills h3,
+.projects h3 {
+  font-size: clamp(16px, 2vw, 19px);
+  font-weight: 600;
+  color: var(--text-heading, #1e293b);
+  margin: 0 0 12px;
+}
+
+@media (max-width: 480px) {
+  .about,
+  .skills,
+  .projects {
+    margin-top: 48px;
+  }
+}
+
+/* =========================================
+   7. ABOUT SECTION (#about)
+   ========================================= */
+.about {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+}
+
+.wrap-about,
+.tujuan {
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-card, #c3c8d1);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
+}
+
+.tujuan {
+  background: var(--bg-muted);
+  border-color: var(--border-muted);
+}
+
+.p-about,
+.tujuan p {
+  font-size: clamp(14px, 1.5vw, 15px);
+  line-height: 1.7;
+  color: var(--text-body, #334155);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .wrap-about,
+  .tujuan {
+    padding: 22px;
+  }
+}
+
+/* =========================================
+   8. SKILLS & TOOLS SECTION (#skills)
+   ========================================= */
+.wrap-skills {
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-card, #c3c8d1);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
+}
+
+.skills .cl,
+.skills .tools {
+  margin-top: 24px;
+}
+
+.cl-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.cl-list .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-muted);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-heading);
+}
+
+.cl-list .ket {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-badge);
+  color: var(--text-heading);
+}
+
+.tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tools-list .row {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-muted);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-heading);
+}
+
+@media (max-width: 768px) {
+  .wrap-skills {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cl-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   9. PROJECTS SECTION (#projects)
+   ========================================= */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-card, #c3c8d1);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
+
+.project-list .project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgb(15 23 42 / 0.1);
+  cursor: pointer;
+}
+
+.project-list:has(.project-card:hover) .project-card:not(:hover) {
+  opacity: 0.5;
+  filter: grayscale(65%) blur(2px);
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--bg-muted);
+}
+
+.project-info {
+  padding: 16px 20px;
+  background: var(--bg-muted);
+  border-top: 1px solid var(--border-muted);
+}
+
+.project-info h3 {
+  margin: 0;
+}
+
+/* =========================================
+   10. CONTACT SECTION (#contact)
+   ========================================= */
 .contact {
-  max-width: 1000px;
+  width: 100%;
   margin: 80px auto;
-  padding: 0 24px;
+  padding: 0;
+  scroll-margin-top: 90px;
 }
 
 .wrap-contact {
@@ -503,7 +783,6 @@ main .photo-box .img-cap {
   font-size: 15px;
 }
 
-/* Grid 2 kolom: Kiri Sosmed, Kanan Form */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -511,7 +790,6 @@ main .photo-box .img-cap {
   align-items: start;
 }
 
-/* Styling Kartu Sosmed */
 .sosmed {
   display: flex;
   flex-direction: column;
@@ -555,7 +833,6 @@ main .photo-box .img-cap {
   color: var(--text-muted);
 }
 
-/* Styling Form Kontak */
 .contact-form {
   display: flex;
   flex-direction: column;
@@ -607,7 +884,6 @@ main .photo-box .img-cap {
 .btn-submit {
   align-self: flex-start;
   padding: 12px 24px;
-  border: none;
   border-radius: 999px;
   background: var(--glass-bg);
   backdrop-filter: blur(12px);
@@ -636,292 +912,16 @@ main .photo-box .img-cap {
   transform: scale(1);
 }
 
-/* Responsif untuk layar HP */
 @media (max-width: 768px) {
   .contact-grid {
     grid-template-columns: 1fr;
   }
 }
 
-/* GAYA UMUM SECTION (About, Skills, Projects) */
-.about,
-.skills,
-.projects {
-  margin-top: 64px;
-  scroll-margin-top: 90px;
-}
-
-.about h2,
-.skills h2,
-.projects h2 {
-  font-size: clamp(24px, 4vw, 34px);
-  font-weight: 700;
-  color: var(--text-heading, #1e293b);
-  margin: 0 0 20px;
-}
-
-.about h3,
-.skills h3,
-.projects h3 {
-  font-size: clamp(16px, 2vw, 19px);
-  font-weight: 600;
-  color: var(--text-heading, #1e293b);
-  margin: 0 0 12px;
-}
-
-/*
-   ABOUT SECTION
-   */
-.about {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 24px;
-}
-
-.wrap-about,
-.tujuan {
-  padding: 28px;
-  border-radius: 24px;
-  background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-card, #c3c8d1);
-  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
-}
-
-.tujuan {
-  background: var(--bg-muted);
-  border-color: var(--border-muted);
-  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
-}
-
-.p-about,
-.tujuan p {
-  font-size: clamp(14px, 1.5vw, 15px);
-  line-height: 1.7;
-  color: var(--text-body, #334155);
-  margin: 0;
-}
-
-/* 
-    SKILLS & TOOLS SECTION
-    */
-.wrap-skills {
-  padding: 32px;
-  border-radius: 24px;
-  background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-card, #c3c8d1);
-  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
-}
-
-.skills .cl,
-.skills .tools {
-  margin-top: 24px;
-}
-
-.cl-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-}
-
-.cl-list .row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: var(--bg-muted);
-  border: 1px solid var(--border-muted);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-heading);
-}
-
-/* Badge "Beginner" / "Learning" */
-.cl-list .ket {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--bg-badge);
-  color: var(--text-heading);
-}
-
-.tools-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.tools-list .row {
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--bg-muted);
-  border: 1px solid var(--border-muted);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-heading);
-}
-
-/* 
-   4. PROJECTS SECTION
-    */
-.project-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.project-card {
-  margin: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-card, #c3c8d1);
-  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    opacity 0.25s ease,
-    filter 0.25s ease;
-}
-
-.project-list .project-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgb(15 23 42 / 0.1);
-  cursor: pointer;
-}
-
-.project-list:has(.project-card:hover) .project-card:not(:hover) {
-  opacity: 0.5;
-  filter: grayscale(65%) blur(2px);
-}
-
-.project-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: var(--bg-muted);
-}
-
-.project-info {
-  padding: 16px 20px;
-  background: var(--bg-muted);
-  border-top: 1px solid var(--border-muted);
-}
-.project-info h3 {
-  margin: 0;
-}
-
-/* 
-   5. RESPONSIF (Tablet & HP)
-   */
-@media (max-width: 768px) {
-  .about {
-    grid-template-columns: 1fr;
-  }
-
-  .wrap-about,
-  .tujuan,
-  .wrap-skills {
-    padding: 22px;
-  }
-}
-
-@media (max-width: 480px) {
-  .about,
-  .skills,
-  .projects {
-    margin-top: 48px;
-  }
-
-  .cl-list {
-    grid-template-columns: 1fr;
-  }
-}
-
-.menu-toggle,
-.hamburger {
-  display: none;
-}
-
-.nav-right {
-  display: contents;
-}
-/* 
-   HP & TABLET (<= 768px): hamburger
-    */
-@media (max-width: 768px) {
-  .navbar {
-    position: relative;
-  }
-
-  .nav-logo {
-    white-space: nowrap;
-    font-size: 16px;
-  }
-
-  /* 3 garis hamburger */
-  .hamburger {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 4px;
-  }
-
-  .hamburger span {
-    width: 24px;
-    height: 2.5px;
-    background-color: var(--text-heading, #1e293b);
-    border-radius: 4px;
-    transition:
-      transform 0.25s ease,
-      opacity 0.25s ease;
-  }
-
-  /* hide menu + dark mode di dalam dropdown */
-  .nav-right {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    padding: 20px;
-    background: var(--bg-card, #ffffff);
-    border-bottom: 1px solid var(--border-card, #e2e8f0);
-    box-shadow: 0 12px 24px rgb(0 0 0 / 0.12);
-    z-index: 99;
-  }
-
-  .nav-menu {
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
-
-  /* Munculkan dropdown saat hamburger diklik */
-  .menu-toggle:checked ~ .nav-right {
-    display: flex;
-  }
-
-  /* Ubah 3 garis jadi tanda silang (X) */
-  .menu-toggle:checked + .hamburger span:nth-child(1) {
-    transform: translateY(7.5px) rotate(45deg);
-  }
-  .menu-toggle:checked + .hamburger span:nth-child(2) {
-    opacity: 0;
-  }
-  .menu-toggle:checked + .hamburger span:nth-child(3) {
-    transform: translateY(-7.5px) rotate(-45deg);
-  }
-}
-
+/* =========================================
+   11. FOOTER
+   ========================================= */
 footer {
-  /* margin-top: 80px; */
   padding: 36px 24px 20px;
   background-color: var(--bg-body);
   color: var(--text-nav-link);
@@ -999,5 +999,19 @@ footer {
 
   .footer-links {
     justify-content: center;
+  }
+}
+
+/* =========================================
+   12. REDUCED MOTION (Aksesibilitas)
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
