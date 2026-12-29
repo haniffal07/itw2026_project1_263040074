@@ -223,6 +223,7 @@ main .hero {
     background 0.3s ease,
     border-color 0.3s ease;
   box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
+  overflow: hidden;
 }
 
 /* mengatur posisi kiri-kanan di Desktop */
@@ -263,9 +264,21 @@ main .hero-nama {
 }
 
 .hero-nama span {
-  background: linear-gradient(to right, #b8b8b8, #a2a2a2);
+  background: linear-gradient(to right, #cacaca 0%, #828c9a 70%, #cacaca 100%);
+  background-size: 200% auto;
   background-clip: text;
+  -webkit-background-clip: text;
   color: transparent;
+  animation: kilau-teks 1.6s linear 1 forwards;
+}
+
+@keyframes kilau-teks {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: 0% center;
+  }
 }
 
 main .hero-tag-line {
@@ -340,9 +353,20 @@ main .photo-box {
     background 0.3s ease,
     border-color 0.3s ease;
   box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
+  animation: masuk-dari-kanan 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Hapus margin bawaan tag <figure> */
+@keyframes masuk-dari-kanan {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 main .photo-box .pb {
   margin: 0;
 }
@@ -753,15 +777,23 @@ main .photo-box .img-cap {
   overflow: hidden;
   background: var(--bg-card, #ffffff);
   border: 1px solid var(--border-card, #c3c8d1);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
   transition:
     transform 0.25s ease,
-    box-shadow 0.25s ease;
-  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1);
+    box-shadow 0.25s ease,
+    opacity 0.25s ease,
+    filter 0.25s ease;
 }
 
-.project-card:hover {
-  transform: translateY(-4px);
+.project-list .project-card:hover {
+  transform: translateY(-5px);
   box-shadow: 0 12px 28px rgb(15 23 42 / 0.1);
+  cursor: pointer;
+}
+
+.project-list:has(.project-card:hover) .project-card:not(:hover) {
+  opacity: 0.5;
+  filter: grayscale(65%) blur(2px);
 }
 
 .project-card img {
@@ -888,16 +920,84 @@ main .photo-box .img-cap {
   }
 }
 
-.card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-card);
+footer {
+  /* margin-top: 80px; */
+  padding: 36px 24px 20px;
+  background-color: var(--bg-body);
+  color: var(--text-nav-link);
+  border-top: 1px solid var(--border-muted);
   transition:
     background-color 0.3s ease,
-    border-color 0.3s ease;
+    color 0.3s ease;
 }
 
-.footer {
-  background-color: var(--bg-nav);
+.footer-inner {
+  max-width: 1280px;
+  width: 87%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-logo {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-nav);
+}
+
+.footer-logo span {
+  color: rgb(108, 23, 194);
+}
+
+.footer-tagline {
+  font-size: 13px;
   color: var(--text-nav-link);
-  transition: background-color 0.3s ease;
+  margin-top: 4px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  list-style: none;
+  font-size: 14px;
+}
+
+.footer-links a,
+.back-to-top {
+  color: var(--text-nav-link);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover,
+.back-to-top:hover {
+  color: var(--text-nav);
+}
+
+.footer-bottom {
+  max-width: 1280px;
+  width: 87%;
+  margin: 24px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-muted);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-nav-link);
+}
+
+@media (max-width: 768px) {
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
 }
